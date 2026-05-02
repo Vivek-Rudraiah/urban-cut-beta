@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Urban Cut — Luxury black / gold design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Default to dark luxury */
+    --background: 0 0% 5%;
+    --foreground: 40 30% 96%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 30% 96%;
+
+    /* Gold primary */
+    --primary: 42 55% 62%;
+    --primary-foreground: 0 0% 6%;
+    --primary-glow: 44 80% 72%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 0 0% 11%;
+    --muted-foreground: 40 8% 60%;
+
+    --accent: 42 55% 62%;
+    --accent-foreground: 0 0% 6%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 55% 50%;
+    --warning: 35 90% 60%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 42 55% 62%;
+
+    --radius: 1.25rem;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(42 55% 62%), hsl(38 70% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 8%), hsl(0 0% 4%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0), hsl(0 0% 4% / 0.95));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 10%), hsl(0 0% 6%));
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 60px -20px hsl(0 0% 0% / 0.6);
+    --shadow-gold: 0 10px 40px -10px hsl(42 55% 62% / 0.35);
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 0% / 0.5);
+
+    /* Transitions */
+    --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-smooth: all 0.4s var(--ease-luxe);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/60;
+  }
+  .gold-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .premium-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-elegant);
+    @apply rounded-3xl border border-border/60;
+  }
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-gold);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
